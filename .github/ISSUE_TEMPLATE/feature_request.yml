@@ -1,0 +1,26 @@
+name: Feature / Research Proposal
+description: Propose a new capability, architecture improvement, or research experiment
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Motivation
+      description: What research gap or engineering problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: How does it fit OAS-DI's authorization-first, evidence-backed, and safety principles?
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Verification Plan
+      description: How will this be tested or empirically evaluated?
+    validations:
+      required: false

@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a bug or edge case in OAS-DI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the bug or unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Steps or unit test case to reproduce locally (never include live third-party targets).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g., Linux x86_64, Go 1.24.3"
+    validations:
+      required: true
