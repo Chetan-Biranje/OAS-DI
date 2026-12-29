@@ -107,9 +107,11 @@ flowchart TB
 | **M6 — Dial-Time IP-Pinning Egress Gate** | [`internal/egress/gate.go`](internal/egress/gate.go) | ✅ `IMPLEMENTED` / `TESTED` | Blocks SSRF, DNS rebinding, non-HTTP(S) schemes, URL userinfo, and out-of-scope/metadata redirects. |
 | **M10 — WORM Evidence Store + Redaction** | [`internal/evidence/`](internal/evidence/) | ✅ `IMPLEMENTED` / `TESTED` | Atomic staging, `fsync`, `syncDir`, `0400` blobs, bit-flip tamper check, pre-seal secret redaction filter. |
 | **M11 — Independent Verification Engine** | [`internal/verify/verify.go`](internal/verify/verify.go) | ✅ `IMPLEMENTED` / `TESTED` | `verifier ≠ discoverer`, WORM evidence check, 8-state lifecycle, duplicate fingerprint, confidence cap `≤ 0.50`. |
+| **M12 — Deterministic Risk Engine** | [`internal/risk/risk.go`](internal/risk/risk.go) | ✅ `IMPLEMENTED` / `TESTED` | Formula-versioned (`oasdi-risk-v1.0`) scoring with criticality, exposure, EPSS/KEV, verified-first ranking. |
+| **M14 — Safe Reports & SARIF v2.1.0** | [`internal/report/report.go`](internal/report/report.go) | ✅ `IMPLEMENTED` / `TESTED` | HTML/Markdown-injection-safe reports, SARIF v2.1.0 export, SHA-256 `ReproducibilityManifest`. |
 | **M15 — Audit Chain, Kill Switch & Budgets** | [`internal/governance/governance.go`](internal/governance/governance.go) | ✅ `IMPLEMENTED` / `TESTED` | `3/3` race-enabled tests pass (SHA-256 chain tamper detection, atomic halt, mandatory 10% budget reserve). |
 | **CLI (`oasdi`)** | [`cmd/oasdi/main.go`](cmd/oasdi/main.go) | ✅ `IMPLEMENTED` / `TESTED` | `keygen`, `charter sign/verify`, `scope check`, `evidence seal/verify` (end-to-end tested). |
-| **Dual-Graph PostgreSQL Schema** | [`schema/001_phase1_dual_graph.sql`](schema/001_phase1_dual_graph.sql) | 🧪 `CI-VERIFIED` | PostgreSQL 16 CI job tests DDL & negative constraints (`verifier ≠ discoverer`, `confidence ≤ 0.500`). |
+| **Dual-Graph PostgreSQL Schema** | [`schema/001_phase1_dual_graph.sql`](schema/001_phase1_dual_graph.sql) | ✅ `CI-VERIFIED` | PostgreSQL 16 CI job tests DDL & negative constraints (`verifier ≠ discoverer`, `confidence ≤ 0.500`). |
 | **Master Research & Architecture Spec** | [`docs/ARCHITECTURE_SPEC_v1.0.md`](docs/ARCHITECTURE_SPEC_v1.0.md) | 📘 `PROPOSED` | Complete 15-module, 13-agent, threat model, H1–H5 hypotheses & ADRs. |
 | **Roadmap & Changelog** | [`ROADMAP.md`](ROADMAP.md) · [`CHANGELOG.md`](CHANGELOG.md) | 🗺 `LIVE` | Full Tier 1–6 prioritized expansion plan and version history. |
 
@@ -117,7 +119,7 @@ flowchart TB
 
 ## 🚀 Quick Start
 
-**Prerequisites:** Go `1.24.3+` (zero external dependencies in `v0.2.0-alpha`).
+**Prerequisites:** Go `1.24.3+` (zero external dependencies in `v0.4.0-alpha`).
 
 ```bash
 git clone https://github.com/Chetan-Biranje/OAS-DI.git

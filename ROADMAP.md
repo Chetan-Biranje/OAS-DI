@@ -20,9 +20,9 @@
 
 ## Tier 3 — Verification, Risk & Remediation
 - [x] **M11 Independent Verification Engine** (`internal/verify`) — `verifier != discoverer`, WORM evidence check, duplicate fingerprinting, 8-state lifecycle, confidence cap (`IMPLEMENTED` / `TESTED`).
-- [ ] M12 Deterministic Risk Engine (CVSS v3.1/v4.0 + criticality + EPSS/KEV) (`PLANNED`).
+- [x] **M12 Deterministic Risk Engine** (`internal/risk`) — explainable formula (`oasdi-risk-v1.0`), criticality, exposure, EPSS/KEV, unverified cap, verified-first ranking (`IMPLEMENTED` / `TESTED`).
 - [ ] M13 Remediation & Retest State Machine (`PLANNED`).
-- [ ] M14 Signed Reports, SARIF Export & Reproducibility Manifest (`PLANNED`).
+- [x] **M14 Safe Markdown, SARIF v2.1.0 & Reproducibility Manifest** (`internal/report`) — injection-escaped reports + SHA-256 manifest (`IMPLEMENTED` / `TESTED`).
 - [ ] Offline Evidence Bundle Export/Import verifier (`PLANNED`).
 
 ## Tier 4 — Model-Agnostic AI & Multi-Agent Layer

@@ -2,6 +2,16 @@
 
 All notable changes to **OAS-DI** are documented in this file.
 
+## [0.4.0-alpha] - 2026-12-29
+### Added
+- **M12 Risk Intelligence (`internal/risk`)**: Explainable, formula-versioned (`oasdi-risk-v1.0`) risk scoring using base score, asset criticality, exposure, EPSS, KEV flag, and M11 confidence cap. Zero active risk assigned to `Rejected`, `Duplicate`, or `Remediated` findings.
+- **M14 Reporting (`internal/report`)**: Injection-safe Markdown report generator (HTML/script/heading/table escaping), valid SARIF v2.1.0 JSON exporter, and SHA-256 `ReproducibilityManifest`.
+
+## [0.3.0-alpha] - 2026-12-29
+### Added
+- **M11 Independent Verification Engine (`internal/verify`)**: Enforces `verifier_agent_id != discoverer_agent_id`, WORM evidence integrity, 8-state finding lifecycle, duplicate fingerprinting, and `0.50` unverified confidence cap.
+- **CLI End-to-End Tests (`cmd/oasdi/main_test.go`)**: 100% package test coverage across the repo.
+
 ## [0.2.0-alpha] - 2026-12-29
 ### Added
 - **M6 Egress Gate (`internal/egress`)**: Dial-time IP pinning, DNS rebinding rejection, strict HTTP(S) scheme check, userinfo blocking, and redirect-hop re-validation against M1.
