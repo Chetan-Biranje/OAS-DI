@@ -116,13 +116,23 @@ func syncDir(dir string) error {
 	return d.Sync()
 }
 
-// Verify recomputes the SHA-256 and byte count of a sealed blob.
+// Verify recomputes the SHA-256 and byte count of a sealed blob using os.Root
+// confinement so symlinks cannot escape RootDir.
 func (s *Store) Verify(hash string, expectedLength int64) error {
-	p, err := s.blobPath(hash)
+	if len(hash) != 64 {
+		return errors.New("invalid sha256 hash length")
+	}
+	if _, err := hex.DecodeString(hash); err != nil || strings.ToLower(hash) != hash {
+		return errors.New("invalid lowercase hex sha256 hash")
+	}
+	root, err := os.OpenRoot(s.RootDir)
 	if err != nil {
 		return err
 	}
-	f, err := os.Open(p)
+	defer root.Close()
+
+	rel := filepath.Join("blobs", hash[:2], hash+".bin")
+	f, err := root.Open(rel)
 	if err != nil {
 		return err
 	}

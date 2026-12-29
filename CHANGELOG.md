@@ -2,6 +2,13 @@
 
 All notable changes to **OAS-DI** are documented in this file.
 
+## [0.5.0-alpha] - 2026-12-29
+### Added
+- **Tier 1 Complete**: `os.Root` symlink-traversal confinement in `internal/evidence/store.go` and `govulncheck` CI step.
+- **Task Permit Tokens (`internal/permit`)**: Short-lived (≤1h) Ed25519-signed permits bound to agent, charter, safety level, category, and token budget.
+- **M13 Remediation (`internal/remediation`)**: Plans tied strictly to `Verified` findings, mandatory `RequiresEngineerReview` for AI-authored guidance, and M11 retest delegation.
+- **M9 Prompt-Injection Hardening (`internal/llm`)**: Code-owned immutable safety tails, randomized-nonce `<UNTRUSTED_DATA>` envelopes (neutralizing closing-tag spoofing), and strict JSON decoder.
+
 ## [0.4.0-alpha] - 2026-12-29
 ### Added
 - **M12 Risk Intelligence (`internal/risk`)**: Explainable, formula-versioned (`oasdi-risk-v1.0`) risk scoring using base score, asset criticality, exposure, EPSS, KEV flag, and M11 confidence cap. Zero active risk assigned to `Rejected`, `Duplicate`, or `Remediated` findings.

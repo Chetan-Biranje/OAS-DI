@@ -9,6 +9,29 @@ Research how an authorized assessment pipeline can maintain verifiable consisten
 
 OAS-DI is restricted to owned assets, written authorization, bounded scope, and safe assessment methods. Unrestricted exploitation, persistence, stealth/evasion, credential theft, destructive testing, and third-party testing without permission are out of scope.
 
+### Current Implementation Status (`v0.5.0-alpha`)
+
+- **Tier 1 — Foundation Hardening:**
+  - [x] M1 Authorization & Scope Gate (`internal/authz`) — Ed25519 charters, deny-overrides-allow, metadata/CGNAT/IPv4-mapped/NAT64/zoned-IPv6 hard blocks (`IMPLEMENTED` / `TESTED`).
+  - [x] M15 Governance Controller (`internal/governance`) — SHA-256 hash-chained audit ledger, atomic kill switch, mandatory-on 10% budget reserve (`IMPLEMENTED` / `TESTED`).
+  - [x] M10 WORM Evidence Store + Secret Redaction (`internal/evidence`) — atomic staging, `fsync`, `syncDir`, `os.Root`, `0400` blobs, credential redaction (`IMPLEMENTED` / `TESTED`).
+  - [x] CLI Tool (`cmd/oasdi`) — `keygen`, `charter sign/verify`, `scope check`, `evidence seal/verify` (`IMPLEMENTED` / `TESTED`).
+  - [x] Live PostgreSQL 16 Schema CI & `govulncheck` CI (`.github/workflows/ci.yml`) (`CI ADDED`).
+  - [x] Dependabot & Open-Source Governance — Apache-2.0, `CONTRIBUTING.md`, `SUPPORT.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` (`IMPLEMENTED`).
+- **Tier 2 — Core Security Differentiators:**
+  - [x] M6 Dial-Time IP-Pinning Egress Gate (`internal/egress`) (`IMPLEMENTED` / `TESTED`).
+  - [x] Short-lived signed Task Permit Tokens (`internal/permit`) — Ed25519, max 1h TTL (`IMPLEMENTED` / `TESTED`).
+  - [ ] Rootless Docker/Podman Sandbox Runner, M4 Passive ASM, M5 Offline Vuln Intel (`PLANNED`).
+- **Tier 3 — Verification, Risk & Remediation:**
+  - [x] M11 Independent Verification Engine (`internal/verify`) — `verifier != discoverer`, 8-state lifecycle, confidence cap `≤ 0.50` (`IMPLEMENTED` / `TESTED`).
+  - [x] M12 Deterministic Risk Engine (`internal/risk`) — `oasdi-risk-v1.0` (`IMPLEMENTED` / `TESTED`).
+  - [x] M13 Remediation & Retest State Machine (`internal/remediation`) (`IMPLEMENTED` / `TESTED`).
+  - [x] M14 Safe Markdown, SARIF v2.1.0 & Reproducibility Manifest (`internal/report`) (`IMPLEMENTED` / `TESTED`).
+  - [ ] Offline Evidence Bundle Export/Import verifier (`PLANNED`).
+- **Tier 4 — AI & Multi-Agent Layer:**
+  - [x] M9 Prompt-Injection Envelopes & Strict JSON Decoder (`internal/llm`) (`IMPLEMENTED` / `TESTED`).
+  - [ ] Model-Agnostic Adapter, Lean 3-Agent MVP, Cross-model disagreement detector (`PLANNED`).
+
 ## 2. Research ownership
 
 OAS-DI owns assessment scope, authorization, action permits, enforcement, evidence lineage, independent finding verification, risk explanation, and remediation retest evidence. Raksha owns AI-agent prompt-injection and tool-security research; BIT-DI owns broad defensive telemetry detection; Rakshika owns scholarly claim and citation auditing.
