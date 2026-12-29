@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Go Vet & Race Tests
+  go-test:
+    name: Go Vet, Build & Race Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,5 +26,83 @@ jobs:
       - name: Run go vet
         run: go vet ./...
 
+      - name: Build all packages and CLI
+        run: go build ./...
+
       - name: Run race-enabled tests
         run: go test -race -v ./...
+
+  postgres-schema:
+    name: PostgreSQL 16 Dual-Graph Schema Check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: oasdi_ci_password
+          POSTGRES_DB: oasdi_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply schema/001_phase1_dual_graph.sql
+        env:
+          PGPASSWORD: oasdi_ci_password
+        run: |
+          psql -h 127.0.0.1 -U postgres -d oasdi_test -v ON_ERROR_STOP=1 -f schema/001_phase1_dual_graph.sql
+
+      - name: Verify anti-circular & confidence constraints
+        env:
+          PGPASSWORD: oasdi_ci_password
+        run: |
+          psql -h 127.0.0.1 -U postgres -d oasdi_test -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO authorization_charters (
+            auth_id, tenant_id, authority_id, max_level,
+            valid_from, valid_until, public_key_ed25519, signature_ed25519
+          ) VALUES (
+            '00000000-0000-7000-8000-000000000001',
+            '00000000-0000-7000-8000-000000000002',
+            'ci-authority', 'L2',
+            NOW() - INTERVAL '1 hour', NOW() + INTERVAL '1 hour',
+            decode(repeat('00', 32), 'hex'), decode(repeat('00', 64), 'hex')
+          );
+
+          -- Negative test 1: self-verification must FAIL.
+          DO $$
+          BEGIN
+            INSERT INTO graph_b_nodes (
+              node_id, tenant_id, auth_id, node_type, discoverer_agent_id, verifier_agent_id
+            ) VALUES (
+              '00000000-0000-7000-8000-000000000010',
+              '00000000-0000-7000-8000-000000000002',
+              '00000000-0000-7000-8000-000000000001',
+              'verification', 'agent-a', 'agent-a'
+            );
+            RAISE EXCEPTION 'self-verification constraint did not fire!';
+          EXCEPTION WHEN check_violation THEN
+            RAISE NOTICE 'PASS: self-verification blocked';
+          END $$;
+
+          -- Negative test 2: Unverified finding with confidence > 0.500 must FAIL.
+          DO $$
+          BEGIN
+            INSERT INTO graph_b_nodes (
+              node_id, tenant_id, auth_id, node_type, verification_status, confidence
+            ) VALUES (
+              '00000000-0000-7000-8000-000000000011',
+              '00000000-0000-7000-8000-000000000002',
+              '00000000-0000-7000-8000-000000000001',
+              'finding', 'Unverified', 0.900
+            );
+            RAISE EXCEPTION 'unverified confidence cap constraint did not fire!';
+          EXCEPTION WHEN check_violation THEN
+            RAISE NOTICE 'PASS: unverified confidence > 0.500 blocked';
+          END $$;
+          SQL
