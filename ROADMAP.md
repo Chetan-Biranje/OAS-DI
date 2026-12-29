@@ -19,7 +19,7 @@
 - [ ] M5 Offline Vulnerability Intelligence Mirror (NVD, OSV, GHSA, CISA KEV, EPSS) (`PLANNED`).
 
 ## Tier 3 — Verification, Risk & Remediation
-- [ ] M11 Independent Verification Engine (`verifier != discoverer` + duplicate clustering) (`PLANNED`).
+- [x] **M11 Independent Verification Engine** (`internal/verify`) — `verifier != discoverer`, WORM evidence check, duplicate fingerprinting, 8-state lifecycle, confidence cap (`IMPLEMENTED` / `TESTED`).
 - [ ] M12 Deterministic Risk Engine (CVSS v3.1/v4.0 + criticality + EPSS/KEV) (`PLANNED`).
 - [ ] M13 Remediation & Retest State Machine (`PLANNED`).
 - [ ] M14 Signed Reports, SARIF Export & Reproducibility Manifest (`PLANNED`).
