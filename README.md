@@ -103,7 +103,7 @@ flowchart TB
 
 | Component | Path | Status | Verification |
 | :--- | :--- | :---: | :--- |
-| **M1 — Authorization & Scope Gate** | [`internal/authz/scope.go`](internal/authz/scope.go) | ✅ `IMPLEMENTED` / `TESTED` | `22/22` race-enabled subtests pass (Ed25519, CIDR, IPv4-mapped, NAT64, metadata hard-blocks, expiry, revocation). |
+| **M1 — Authorization & Scope Gate** | [`internal/authz/scope.go`](internal/authz/scope.go) | ✅ `IMPLEMENTED` / `TESTED` | `24/24` race-enabled subtests pass (Ed25519, CIDR, IPv4-mapped, NAT64, zoned IPv6 rejection, metadata hard-blocks, expiry, revocation). |
 | **M15 — Audit Chain, Kill Switch & Budgets** | [`internal/governance/governance.go`](internal/governance/governance.go) | ✅ `IMPLEMENTED` / `TESTED` | `3/3` race-enabled tests pass (SHA-256 chain tamper detection, atomic halt, mandatory 10% budget reserve). |
 | **M10 — WORM Evidence Store** | [`internal/evidence/store.go`](internal/evidence/store.go) | ✅ `IMPLEMENTED` / `TESTED` | `1/1` race-enabled test passes (atomic staging, `fsync`, `0400` sealed blobs, bit-flip tamper check). |
 | **Dual-Graph PostgreSQL Schema** | [`schema/001_phase1_dual_graph.sql`](schema/001_phase1_dual_graph.sql) | 📝 `PLANNED` (DDL written) | Not yet executed against a live PostgreSQL instance. |

@@ -100,8 +100,20 @@ func (s *Store) Seal(r io.Reader) (SealedRef, error) {
 	if err := os.Rename(tmpPath, dst); err != nil {
 		return SealedRef{}, err
 	}
+	if err := syncDir(filepath.Dir(dst)); err != nil {
+		return SealedRef{}, err
+	}
 	cleanup = false
 	return SealedRef{SHA256: hash, ByteLength: n, Path: dst}, nil
+}
+
+func syncDir(dir string) error {
+	d, err := os.Open(dir)
+	if err != nil {
+		return err
+	}
+	defer d.Close()
+	return d.Sync()
 }
 
 // Verify recomputes the SHA-256 and byte count of a sealed blob.

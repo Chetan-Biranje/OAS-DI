@@ -220,8 +220,12 @@ func normalizeTarget(raw string) (host string, ip netip.Addr, isIP bool, err err
 	if strings.ContainsAny(s, " \t\r\n/@?#") {
 		return "", netip.Addr{}, false, errors.New("target must be a bare host or IP")
 	}
-	// Try direct IP parse first.
+	// Try direct IP parse first. Reject zone-qualified IPv6 literals because
+	// netip.Prefix.Contains returns false for zoned addresses.
 	if addr, perr := netip.ParseAddr(s); perr == nil {
+		if addr.Zone() != "" {
+			return "", netip.Addr{}, false, errors.New("zone-qualified IP addresses are not allowed")
+		}
 		return "", canonicalIP(addr), true, nil
 	}
 	// Enforce strict ASCII hostnames (internationalized domains must be punycode).

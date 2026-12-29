@@ -66,6 +66,8 @@ func TestEvaluateSecurityInvariants(t *testing.T) {
 		{"hard-block Azure WireServer", ch, "168.63.129.16", LevelL1, "passive_intel", false},
 		{"hard-block IPv4-mapped metadata", ch, "::ffff:169.254.169.254", LevelL1, "passive_intel", false},
 		{"hard-block NAT64 embedded metadata", ch, "64:ff9b::169.254.169.254", LevelL1, "passive_intel", false},
+		{"hard-block zoned IPv6 link-local", ch, "fe80::1%eth0", LevelL1, "passive_intel", false},
+		{"hard-block zoned IPv6 loopback", ch, "::1%lo", LevelL1, "passive_intel", false},
 		{"hard-block localhost", ch, "localhost", LevelL1, "passive_intel", false},
 		{"hard-block CGNAT/management", ch, "100.64.0.5", LevelL1, "passive_intel", false},
 		{"reject non-ASCII hostname", ch, "bücher.example.org", LevelL1, "passive_intel", false},
